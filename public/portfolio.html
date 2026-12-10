@@ -176,6 +176,7 @@
       max-width:300px;
       justify-self:start;
       align-self:center;
+      animation:hero-float 6s ease-in-out infinite;
     }
     .hero-photo::before{
       content:"";
@@ -195,6 +196,10 @@
       from{transform:translate(-4px,-3px) scale(.98)}
       to{transform:translate(5px,4px) scale(1.05)}
     }
+    @keyframes hero-float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-16px)}
+    }
     .hero-photo img{
       display:block;
       position:relative;
@@ -205,7 +210,9 @@
       object-fit:cover;
       object-position: center 15%;
       border-radius:0 0 50% 50% !important;
+      transition:transform .35s ease;
     }
+    .hero-photo:hover img{transform:scale(1.05) rotate(-2deg)}
     .hero-grid{
       display:grid;
       grid-template-columns: 1fr;
@@ -388,7 +395,7 @@
     .about-card{
       background:var(--card); border:1px solid var(--line); padding:32px; min-height:100%;
     }
-    .about-card p{font-size:1.05rem; line-height:1.8; color:#D4D4D8; margin-bottom:18px}
+    .about-card p{font-size:1.05rem; line-height:1.8; color:#D4D4D8; margin-bottom:18px; text-align:justify; text-justify:inter-word}
     .about-card p:last-child{margin-bottom:0}
 
     /* Experience / quote */
@@ -578,6 +585,8 @@
     }
     @media (prefers-reduced-motion: reduce){
       .marquee-track{animation:none}
+      .hero-photo{animation:none}
+      .hero-photo:hover img{transform:none}
       .hero-photo::before{animation:none}
       .theme-toggle,.theme-toggle svg{transition:none}
       .theme-toggle:hover,.theme-toggle:active{transform:none}
@@ -817,11 +826,10 @@
             </ul>
           </div>
           <div class="about-card" data-reveal style="--reveal-delay: 100ms">
-            <p>Sou profissional de Tecnologia da Informação e Desenvolvedor Full Stack, com formação em Desenvolvimento Web e experiência em Suporte Técnico, NOC, Monitoramento de Sistemas e desenvolvimento de aplicações web.</p>
-            <p>Atuo no desenvolvimento de soluções digitais, buscando unir conhecimentos de frontend, backend, bancos de dados e integração de sistemas para construir aplicações funcionais, seguras e eficientes.</p>
-            <p>Minha experiência em infraestrutura e monitoramento fortaleceu minha capacidade analítica, resolução de problemas e compreensão do funcionamento dos ambientes tecnológicos.</p>
-            <p>Atualmente, estou aprofundando meus conhecimentos em Engenharia de Software, Arquitetura de Sistemas e Engenharia de Inteligência Artificial, com o objetivo de evoluir na construção de soluções robustas, escaláveis e inteligentes.</p>
-            <p>Meu propósito profissional é ir além do desenvolvimento de funcionalidades: quero compreender, projetar e construir sistemas completos, transformando problemas reais em soluções tecnológicas que gerem valor.</p>
+            <p>Sou profissional de Tecnologia da Informação e Desenvolvedor Full Stack, com formação em Desenvolvimento Web e experiência em Suporte Técnico, Monitoramento de Infraestrutura e Sistemas e Desenvolvimento de Aplicações Web.</p>
+            <p>Possuo experiência na administração e no acompanhamento de ambientes de TI, monitoramento de servidores, bancos de dados, redes e serviços, análise de alertas, identificação e tratamento de incidentes, além de atuação com ferramentas de monitoramento e observabilidade.</p>
+            <p>Na área de desenvolvimento, trabalho com tecnologias como Python, Next.js, JavaScript, TypeScript e SQL, aplicando conceitos de Engenharia de Software na construção de aplicações e soluções digitais.</p>
+            <p>Busco constante evolução profissional, aprofundando meus conhecimentos em Arquitetura de Software, Automação, Dados e Inteligência Artificial, com foco na criação de soluções tecnológicas eficientes, escaláveis e orientadas à resolução de problemas.</p>
           </div>
         </div>
       </div>
@@ -885,13 +893,12 @@
               <h3>Técnico em Monitoramento 1C</h3>
               <p class="exp-company">SONDA IT</p>
               <ul class="exp-list">
-                <li>Monitoramento de sistemas, servidores, bancos de dados e infraestrutura de TI, acompanhando disponibilidade, eventos e alertas.</li>
-                <li>Identificação, análise e tratamento de incidentes, acompanhamento de SLA e escalonamento para equipes técnicas.</li>
-                <li>Utilização das ferramentas Zabbix, Grafana, Dynatrace e Nagios, além do acompanhamento de backups, Azure, Windows, Active Directory e máquinas virtuais.</li>
-                <li>Monitoramento físico do Datacenter por CFTV, incluindo controle visual de acessos e movimentações na sala de controle da CHEFE TI.</li>
-                <li>Suporte técnico a usuários, computadores e sistemas.</li>
-                <li>Diagnóstico e resolução de problemas de hardware e software.</li>
-                <li>Instalação, configuração e manutenção de equipamentos e aplicações.</li>
+                <li>Atuação no monitoramento proativo de ambientes de TI, incluindo sistemas, servidores, bancos de dados e infraestrutura, assegurando o acompanhamento da disponibilidade, desempenho e eventos em tempo real.</li>
+                <li>Identificação, análise, tratamento e escalonamento de incidentes, com acompanhamento de SLAs, análise de alertas e suporte à continuidade dos serviços.</li>
+                <li>Operação de ferramentas de monitoramento e observabilidade, como Zabbix, Grafana, Dynatrace e Nagios, acompanhando indicadores de desempenho, logs e eventos de infraestrutura.</li>
+                <li>Monitoramento de ambientes Windows, Active Directory, Azure, máquinas virtuais, bancos de dados e rotinas de backup.</li>
+                <li>Acompanhamento da infraestrutura física do Datacenter por meio de CFTV, realizando controle visual de acessos, movimentações e condições operacionais do ambiente.</li>
+                <li>Registro e acompanhamento de ocorrências, comunicação com equipes técnicas e apoio à manutenção da disponibilidade e estabilidade dos serviços de TI.</li>
               </ul>
               <div class="exp-tags">
                 <span>Zabbix</span>
@@ -914,9 +921,12 @@
               <h3>Chefe de TI</h3>
               <p class="exp-company">SESDF — Hospital Regional de Brazlândia</p>
               <ul class="exp-list">
-                <li>Suporte técnico a usuários, computadores e sistemas.</li>
-                <li>Diagnóstico e resolução de problemas de hardware e software.</li>
-                <li>Instalação, configuração e manutenção de equipamentos e aplicações.</li>
+                <li>Gestão e acompanhamento das atividades de Tecnologia da Informação, garantindo o funcionamento e a disponibilidade dos recursos tecnológicos da unidade hospitalar.</li>
+                <li>Coordenação das demandas de suporte técnico, manutenção de equipamentos, sistemas e infraestrutura de TI.</li>
+                <li>Administração de usuários, acessos, permissões e recursos de rede, conforme as necessidades operacionais.</li>
+                <li>Acompanhamento e resolução de incidentes técnicos, priorizando a continuidade dos serviços e a redução de impactos nas atividades hospitalares.</li>
+                <li>Suporte aos profissionais e setores do hospital, atuando na identificação de problemas e na implementação de soluções tecnológicas.</li>
+                <li>Acompanhamento de fornecedores, serviços técnicos e necessidades de melhoria da infraestrutura tecnológica.</li>
               </ul>
               <div class="exp-tags">
                 <span>Suporte técnico</span>
@@ -935,9 +945,12 @@
               <h3>Assistente de TI</h3>
               <p class="exp-company">IFB — Taguatinga Centro</p>
               <ul class="exp-list">
-                <li>Suporte a usuários de rede e manutenção de hardware/software.</li>
-                <li>Montagem, reparo e configuração de equipamentos de TI.</li>
-                <li>Análise e suporte na aquisição e implementação de softwares.</li>
+                <li>Prestação de suporte técnico aos usuários, realizando diagnóstico e resolução de incidentes relacionados a hardware, software, sistemas operacionais e conectividade de rede.</li>
+                <li>Montagem, manutenção preventiva e corretiva, configuração e preparação de computadores e periféricos.</li>
+                <li>Instalação, configuração e atualização de sistemas operacionais, aplicativos e ferramentas corporativas.</li>
+                <li>Suporte à infraestrutura de TI, auxiliando na identificação e resolução de problemas de rede e nos recursos tecnológicos da instituição.</li>
+                <li>Análise de necessidades técnicas e apoio aos processos de aquisição, implantação e configuração de softwares e soluções tecnológicas.</li>
+                <li>Atendimento às solicitações dos usuários, acompanhamento de chamados e orientação quanto à utilização dos recursos de tecnologia.</li>
               </ul>
               <div class="exp-tags">
                 <span>Suporte a usuários</span>
