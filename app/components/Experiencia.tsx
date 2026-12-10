@@ -171,13 +171,13 @@ const Experiencia = () => {
               delay={Math.min(index * 150, 450)}
               className="relative pl-8 sm:pl-10"
             >
-              <span className="absolute left-0 top-3 flex h-4 w-4 items-center justify-center rounded-full border border-[#a5c9ff] bg-[#0a0a0a]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#a5c9ff]" />
+              <span className="absolute left-0 top-3 flex h-4 w-4 items-center justify-center rounded-full border border-[#25D366] bg-[#0a0a0a]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#25D366]" />
               </span>
 
               <article className="rounded-xl sm:rounded-2xl border border-white/10 bg-[#151515] p-4 sm:p-6 transition-transform duration-300 md:hover:scale-[1.01]">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                  <div className="text-[#a5c9ff]">{role.icon}</div>
+                  <div className="text-[#25D366]">{role.icon}</div>
                   <h3 className="text-base sm:text-xl font-semibold text-white break-words min-w-0">
                     {role.company}
                   </h3>
@@ -186,7 +186,7 @@ const Experiencia = () => {
                   </span>
                 </div>
 
-                <p className="mt-1 text-sm text-[#a5c9ff]">{role.title}</p>
+                <p className="mt-1 text-sm text-[#25D366]">{role.title}</p>
                 <p className="mt-3 text-white text-sm leading-relaxed">
                   {role.summary}
                 </p>
@@ -196,7 +196,7 @@ const Experiencia = () => {
                     <li key={item.label} className="flex gap-2.5 sm:gap-3 text-sm">
                       <ShieldCheck
                         size={16}
-                        className="mt-1 shrink-0 text-[#a5c9ff]"
+                        className="mt-1 shrink-0 text-[#25D366]"
                       />
                       <span className="min-w-0">
                         <span className="font-semibold text-white">

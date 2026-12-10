@@ -28,7 +28,7 @@ export default function ProjetoCard({ titulo, descricao, videoSrc, imagemSrc, po
             width={500}
             height={300}
             sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 50vw, 33vw"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-contain"
           />
         </div>
       )}
@@ -40,7 +40,7 @@ export default function ProjetoCard({ titulo, descricao, videoSrc, imagemSrc, po
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#a5c9ff] hover:underline"
+          className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-[#25D366] hover:underline"
         >
           Ver Projeto
         </a>

@@ -50,7 +50,7 @@ const Navbar = () => {
             <a
               key={link.href}
               href={link.href}
-              className="animate-fade-down hover:text-[#a5c9ff] transition-colors duration-300"
+              className="animate-fade-down hover:text-[#25D366] transition-colors duration-300"
               style={{ animationDelay: `${100 + index * 80}ms` }}
             >
               {link.label}
@@ -78,7 +78,7 @@ const Navbar = () => {
           aria-label="Abrir menu"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
-          className="md:hidden ml-auto -mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:text-[#a5c9ff] transition-colors"
+          className="md:hidden ml-auto -mr-2 flex h-11 w-11 items-center justify-center rounded-lg hover:text-[#25D366] transition-colors"
         >
           <Menu size={26} />
         </button>
@@ -106,7 +106,7 @@ const Navbar = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Fechar menu"
-                className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-white hover:text-[#a5c9ff] transition-colors"
+                className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-white hover:text-[#25D366] transition-colors"
               >
                 <X size={24} />
               </button>
@@ -117,7 +117,7 @@ const Navbar = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="rounded-lg px-2 py-3 text-lg text-white hover:bg-white/5 hover:text-[#a5c9ff] transition-colors"
+                  className="rounded-lg px-2 py-3 text-lg text-white hover:bg-white/5 hover:text-[#25D366] transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.label}
@@ -132,7 +132,7 @@ const Navbar = () => {
               onClick={() => setIsOpen(false)}
               className="mt-auto"
             >
-              <span className="flex w-full items-center justify-center rounded-full border border-white/20 px-5 py-3 text-sm transition-all duration-300 hover:bg-[#a5c9ff] hover:text-black">
+              <span className="flex w-full items-center justify-center rounded-full border border-white/20 px-5 py-3 text-sm transition-all duration-300 hover:bg-[#25D366] hover:text-black">
                 Ver currículo
               </span>
             </a>

@@ -92,7 +92,7 @@ function linkify(content: string): ReactNode[] {
         target="_blank"
         rel="noopener noreferrer"
         title={href}
-        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-md border border-[#a5c9ff]/30 bg-[#a5c9ff]/15 px-1.5 py-0.5 align-baseline text-[#a5c9ff] transition-colors hover:bg-[#a5c9ff]/30"
+        className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-md border border-[#25D366]/30 bg-[#25D366]/15 px-1.5 py-0.5 align-baseline text-[#25D366] transition-colors hover:bg-[#25D366]/30"
       >
         <span className="truncate">{shortLabel(href)}</span>
         <ExternalLink size={11} className="shrink-0 opacity-70" />
@@ -303,7 +303,7 @@ export default function ChatBot() {
           {/* Cabeçalho */}
           <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-[#1a1a1a]">
             <div className="relative">
-              <div className="w-9 h-9 rounded-full bg-[#a5c9ff]/15 text-[#a5c9ff] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
                 <Bot size={18} />
               </div>
               {!loading && (
@@ -334,7 +334,7 @@ export default function ChatBot() {
             {messages.length === 0 && (
               <div className="space-y-4">
                 <div className="flex gap-2.5">
-                  <div className="shrink-0 w-7 h-7 rounded-full bg-[#a5c9ff]/15 text-[#a5c9ff] flex items-center justify-center">
+                  <div className="shrink-0 w-7 h-7 rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
                     <Bot size={14} />
                   </div>
                   <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-sm text-white/90 leading-relaxed">
@@ -349,7 +349,7 @@ export default function ChatBot() {
                     <button
                       key={suggestion}
                       onClick={() => ask(suggestion)}
-                      className="text-left text-xs text-white/80 border border-white/15 hover:border-[#a5c9ff]/60 hover:text-[#a5c9ff] rounded-full px-3 py-2 transition-colors"
+                      className="text-left text-xs text-white/80 border border-white/15 hover:border-[#25D366]/60 hover:text-[#25D366] rounded-full px-3 py-2 transition-colors"
                     >
                       {suggestion}
                     </button>
@@ -361,7 +361,7 @@ export default function ChatBot() {
             {messages.map((message) =>
               message.role === "user" ? (
                 <div key={message.id} className="flex justify-end gap-2.5">
-                  <div className="bg-[#a5c9ff] text-black rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm max-w-[85%] leading-relaxed break-words">
+                  <div className="bg-[#25D366] text-black rounded-2xl rounded-br-sm px-3.5 py-2.5 text-sm max-w-[85%] leading-relaxed break-words">
                     {message.content}
                   </div>
                   <div className="shrink-0 w-7 h-7 rounded-full bg-white/10 text-white/70 flex items-center justify-center">
@@ -370,7 +370,7 @@ export default function ChatBot() {
                 </div>
               ) : (
                 <div key={message.id} className="flex gap-2.5">
-                  <div className="shrink-0 w-7 h-7 rounded-full bg-[#a5c9ff]/15 text-[#a5c9ff] flex items-center justify-center">
+                  <div className="shrink-0 w-7 h-7 rounded-full bg-[#25D366]/15 text-[#25D366] flex items-center justify-center">
                     <Bot size={14} />
                   </div>
 
@@ -396,7 +396,7 @@ export default function ChatBot() {
                       <div className="max-w-[85%]">
                         <button
                           onClick={() => setShowSources((v) => !v)}
-                          className="flex items-center gap-1 text-[11px] text-white/50 hover:text-[#a5c9ff] transition-colors"
+                          className="flex items-center gap-1 text-[11px] text-white/50 hover:text-[#25D366] transition-colors"
                         >
                           <Sparkles size={11} />
                           {message.sources.length} fonte
@@ -418,9 +418,9 @@ export default function ChatBot() {
                                     href={source.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="block text-[11px] text-white/60 hover:text-[#a5c9ff] bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 transition-colors"
+                                    className="block text-[11px] text-white/60 hover:text-[#25D366] bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 transition-colors"
                                   >
-                                    <span className="text-[#a5c9ff]/80">
+                                    <span className="text-[#25D366]/80">
                                       {CATEGORY_LABELS[source.category] ??
                                         source.category}
                                     </span>
@@ -429,7 +429,7 @@ export default function ChatBot() {
                                   </a>
                                 ) : (
                                   <span className="block text-[11px] text-white/60 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5">
-                                    <span className="text-[#a5c9ff]/80">
+                                    <span className="text-[#25D366]/80">
                                       {CATEGORY_LABELS[source.category] ??
                                         source.category}
                                     </span>
@@ -470,7 +470,7 @@ export default function ChatBot() {
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Enviar pergunta"
-              className="w-10 h-10 rounded-full bg-[#a5c9ff] text-black flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-opacity shrink-0"
+              className="w-10 h-10 rounded-full bg-[#25D366] text-black flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-opacity shrink-0"
             >
               {loading ? (
                 <Loader2 size={16} className="animate-spin" />
@@ -487,7 +487,7 @@ export default function ChatBot() {
         <button
           onClick={() => setOpen(true)}
           aria-label="Abrir assistente"
-          className="relative w-14 h-14 rounded-full bg-[#a5c9ff] text-black flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-300"
+          className="relative w-14 h-14 rounded-full bg-[#25D366] text-black flex items-center justify-center shadow-lg hover:scale-105 transition-transform duration-300"
         >
           <Bot size={24} />
           {unread && (

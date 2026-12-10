@@ -86,6 +86,26 @@ O portfólio atual representa o que ele aprendeu na prática: organização de u
 Durante o deploy enfrentou erros de build, problemas de caminhos de arquivos, ajustes de estrutura e configurações até o projeto funcionar corretamente na Vercel. Describe esse processo como o principal agregador de conhecimento.`,
   },
   {
+    id: "exp-code-ph",
+    category: "experiencia",
+    title: "CODE_PH — Desenvolvedor Full Stack (2025–Atual)",
+    content: `Empresa: CODE_PH (autônomo).
+Período: 2025 até o momento.
+Cargo: Desenvolvedor Full Stack.
+
+Atividades e responsabilidades:
+- Desenvolvimento Full Stack de aplicações e sistemas web.
+- Criação de sites institucionais, landing pages, portfólios e sistemas personalizados.
+- Desenvolvimento de soluções com Next.js, React, TypeScript, Python e PostgreSQL.
+- Modelagem e integração de bancos de dados e APIs.
+- Desenvolvimento de sistemas de gestão, atendimento, agendamento e automação de processos.
+- Pesquisa e aplicação de Inteligência Artificial em soluções tecnológicas.
+- Análise de requisitos, planejamento de funcionalidades e evolução de projetos.
+- Suporte técnico, manutenção e diagnóstico de equipamentos e sistemas.
+
+Stack: Next.js, React, TypeScript, Python, PostgreSQL, APIs e Inteligência Artificial.`,
+  },
+  {
     id: "exp-sonda-it",
     category: "experiencia",
     title: "SONDA IT — Analista de Monitoramento NOC (2021–2025)",
@@ -109,14 +129,37 @@ Ferramentas e ambientes: Grafana, Zabbix, Nagios, Windows Server, Active Directo
 Resultado principal: análise de logs e causa raiz, inspecionando e correlacionando eventos e logs de sistemas e redes para isolar incidentes de infraestrutura e potenciais falhas de segurança.`,
   },
   {
+    id: "exp-sonda-monitoramento-1c",
+    category: "experiencia",
+    title: "SONDA IT — Técnico em Monitoramento 1C (2021–2025)",
+    content: `Período: 2021 a 2025.
+Cargo: Técnico em Monitoramento 1C.
+Empresa: SONDA IT.
+
+Atividades e responsabilidades:
+- Monitoramento de sistemas, servidores, bancos de dados e infraestrutura de TI, acompanhando disponibilidade, eventos e alertas.
+- Identificação, análise e tratamento de incidentes, com acompanhamento de SLA e escalonamento para equipes técnicas.
+- Operação das ferramentas de monitoramento Zabbix, Grafana, Dynatrace e Nagios.
+- Acompanhamento de backups, Azure, Windows, Active Directory e máquinas virtuais.
+- Monitoramento físico do Datacenter por CFTV, incluindo controle visual de acessos e movimentações na sala de controle da CHEFE TI.
+- Suporte técnico a usuários, computadores e sistemas.
+- Diagnóstico e resolução de problemas de hardware e software.
+- Instalação, configuração e manutenção de equipamentos e aplicações.
+
+Ferramentas e ambientes: Zabbix, Grafana, Dynatrace, Nagios, Microsoft Azure, Windows, Active Directory, backup, máquinas virtuais e CFTV.`,
+  },
+  {
     id: "exp-sesdf",
     category: "experiencia",
-    title: "SESDF — Hospital Regional de Brazlândia, Coordenador de TI (2015–2022)",
+    title: "SESDF — Hospital Regional de Brazlândia, Chefe de TI (2015–2022)",
     content: `Órgão: SESDF - Hospital Regional de Brazlândia (HRBZ).
 Período: 2015 a 2022.
-Cargo: Coordenador de Tecnologia da Informação / Coordenador de Suporte.
+Cargo: Chefe de TI (coordenação de Tecnologia da Informação e Suporte).
 
 Responsabilidades:
+- Suporte técnico a usuários, computadores e sistemas.
+- Diagnóstico e resolução de problemas de hardware e software.
+- Instalação, configuração e manutenção de equipamentos e aplicações.
 - Coordenação das atividades da equipe de suporte técnico.
 - Coordenação do atendimento técnico aos usuários e da distribuição e acompanhamento de chamados.
 - Gestão de rotinas de suporte técnico e governança de chamados em ambiente de alta exigência operacional.
@@ -127,6 +170,19 @@ Responsabilidades:
 - Padronização de registros e procedimentos de atendimento.
 - Padronização de procedimentos operacionais (SOP), documentação técnica de infraestrutura e melhoria contínua de rotinas operacionais.
 - Orientação da equipe quanto às melhores práticas de suporte e segurança.`,
+  },
+  {
+    id: "exp-ifb",
+    category: "experiencia",
+    title: "IFB — Taguatinga Centro, Assistente de TI (2013–2014)",
+    content: `Órgão: IFB - Instituto Federal de Brasília, campus Taguatinga Centro.
+Período: 2013 a 2014.
+Cargo: Assistente de TI.
+
+Responsabilidades:
+- Suporte a usuários de rede e manutenção de hardware/software.
+- Montagem, reparo e configuração de equipamentos de TI.
+- Análise e suporte na aquisição e implementação de softwares.`,
   },
   {
     id: "exp-resumo-noc",
@@ -301,16 +357,20 @@ Detalhamento:
     content: `Ferramentas e plataformas de monitoramento e infraestrutura:
 - Zabbix: monitoramento de ambientes críticos.
 - Grafana: visualização e acompanhamento de disponibilidade e alertas.
+- Dynatrace: observabilidade de aplicações e infraestrutura.
 - Nagios: monitoramento de infraestrutura e serviços.
 
 Ambientes e technologies corporativas:
 - Windows Server, Active Directory, Microsoft Exchange, Microsoft 365, VMware, Microsoft Azure.
+- Backups, máquinas virtuais e monitoramento físico de datacenter por CFTV.
 
 Práticas de segurança e operações:
 - Monitoramento 24x7 (NOC) e triagem de alertas.
+- Monitoramento de sistemas, servidores, bancos de dados e infraestrutura de TI.
 - Análise de logs e correlação de eventos para causa raiz.
 - Gestão de incidentes por impacto, matriz de risco e SLA.
 - Escalonamento para equipes N2/N3 de Infraestrutura, Redes, Sistemas e Segurança.
+- Controle visual de acessos e movimentações no datacenter.
 - Hardening de segurança.
 - Conhecimento de Ethical Hacking com Kali Linux.`,
   },

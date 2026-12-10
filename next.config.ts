@@ -3,11 +3,9 @@ import type { NextConfig } from "next";
 /**
  * Cabeçalhos de segurança aplicados a todas as respostas.
  *
- * A CSP abaixo é restritiva de propósito: o site não chama nenhum recurso
- * externo em runtime (fontes são self-hosted pelo next/font, imagens e
- * vídeos são locais). O `connect-src 'self'` é a mais relevante, porque
- * bloqueia exfiltração para domínios externos mesmo que um segredo apareça
- * por engano no bundle do navegador.
+ * A CSP abaixo é restritiva de propósito: permite apenas os domínios do
+ * Google Fonts usados pela tipografia; imagens e vídeos continuam locais.
+ * O `connect-src 'self'` bloqueia chamadas de dados para outros domínios.
  *
  * `script-src` precisa de 'unsafe-inline' porque o Next.js embute scripts de
  * hidratação sem nonce. Para remover essa exceção seria preciso CSP
@@ -19,9 +17,9 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'",
-      "style-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "img-src 'self' data: blob:",
-      "font-src 'self' data:",
+      "font-src 'self' data: https://fonts.gstatic.com",
       "media-src 'self'",
       "connect-src 'self'",
       "object-src 'none'",
@@ -43,11 +41,32 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/foto1.webp",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, s-maxage=2592000, stale-while-revalidate=86400",
+          },
+        ],
       },
     ];
   },

@@ -36,14 +36,14 @@ const Ferramentas = () => {
               className="bg-[#151515] p-5 sm:p-6 rounded-2xl flex flex-col gap-3 sm:gap-4 h-full md:hover:scale-[1.03] transition-transform duration-300"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="text-[#a5c9ff] shrink-0">{tool.icon}</div>
+                <div className="text-[#25D366] shrink-0">{tool.icon}</div>
                 <h3 className="text-lg sm:text-xl font-semibold text-white break-words">{tool.name}</h3>
               </div>
               <p className="text-white text-sm">{tool.description}</p>
 
               <div className="w-full bg-white/10 h-2 rounded-full overflow-hidden mt-2">
                 <div
-                  className="h-2 bg-[#a5c9ff] rounded-full transition-all duration-1000"
+                  className="h-2 bg-[#25D366] rounded-full transition-all duration-1000"
                   style={{ width: `${tool.level}%` }}
                 />
               </div>

@@ -46,9 +46,9 @@ export default function FundoAnimado() {
         },
       },
       particles: {
-        color: { value: "#a5c9ff" },
+        color: { value: "#25D366" },
         links: {
-          color: "#a5c9ff",
+          color: "#25D366",
           distance: 150,
           enable: true,
           opacity: 0.2,
