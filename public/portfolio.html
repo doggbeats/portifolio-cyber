@@ -62,9 +62,9 @@
     }
     .nav-inner{
       width:min(calc(100% - 128px), var(--max)); margin:0 auto;
-      min-height:84px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:24px;
+      min-height:84px; display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:24px;
     }
-    .brand{display:flex; align-items:center; gap:14px; font-weight:800; letter-spacing:-.02em; justify-self:start}
+    .brand{display:flex; align-items:center; gap:14px; font-weight:800; letter-spacing:-.02em; grid-column:3; justify-self:end}
     .mark{
       display:inline-flex; align-items:center; gap:.02em;
       font-size:1.55rem; font-weight:900; line-height:1; letter-spacing:-.12em;
@@ -73,7 +73,7 @@
     }
     .mark .logo-bracket,.mark .logo-initials{color:var(--ink)}
     .mark .logo-slash,.mark .logo-underscore{color:var(--accent); text-shadow:0 0 10px rgba(37,211,102,.35)}
-    .nav-links{display:flex; align-items:center; justify-content:flex-end; gap:28px; justify-self:end}
+    .nav-links{display:flex; align-items:center; justify-content:flex-start; gap:28px; grid-column:1; justify-self:start}
     .nav-links a{font-size:.98rem; color:#E4E4E7; position:relative}
     .nav-links a:hover{color:var(--accent)}
     .nav-links a::after{
@@ -82,7 +82,7 @@
     .nav-links a:hover::after{transform:scaleX(1)}
     .nav-resume-link{display:inline-flex; align-items:center; gap:5px}
     .nav-resume-arrow{color:var(--accent); font-size:.88em; line-height:1; transform:translateY(-1px)}
-    .nav-actions{display:flex; align-items:center; justify-self:end; gap:10px}
+    .nav-actions{display:flex; align-items:center; grid-column:2; justify-self:end; gap:10px}
     .cta{
       display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:999px;
       background:var(--accent); color:#090909; font-weight:600; font-size:.95rem;
@@ -198,6 +198,8 @@
       object-fit:cover;
       object-position: center 20%;
       border-radius:50% !important;
+      border:1px solid rgba(255,255,255,.28);
+      box-shadow:0 14px 34px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.35);
     }
     .hero-grid{
       display:grid;
@@ -580,6 +582,7 @@
     html.light-theme .headline .serif,html.light-theme .meta dd{color:var(--ink)}
     html.light-theme .nav-links a{color:#2A2C31}
     html.light-theme .hero-photo img,html.light-theme .project-media{background:#E4E1DC}
+    html.light-theme .hero-photo img{border-color:rgba(22,24,29,.16); box-shadow:0 14px 34px rgba(22,24,29,.22), 0 4px 12px rgba(22,24,29,.14)}
     html.light-theme .intro p,html.light-theme .marquee-item,
     html.light-theme .project-tags span,html.light-theme .about-card p,
     html.light-theme .exp-list li,html.light-theme .footer li,
@@ -653,7 +656,7 @@
             </h2>
           </div>
           <div class="hero-photo">
-            <img src="/images/foto2.jpeg" alt="Foto de Paulo Henrique" width="1199" height="1312" fetchpriority="high" decoding="async">
+            <img src="/images/fotoprincipal.png" alt="Foto de Paulo Henrique" width="1199" height="1312" fetchpriority="high" decoding="async">
           </div>
         </div>
         <div class="hero-grid">
