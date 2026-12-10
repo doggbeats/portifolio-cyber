@@ -397,6 +397,15 @@
     }
     .about-card p{font-size:1.05rem; line-height:1.8; color:#D4D4D8; margin-bottom:18px; text-align:justify; text-justify:inter-word}
     .about-card p:last-child{margin-bottom:0}
+    .about-formation{margin-top:26px; padding-top:22px; border-top:1px solid var(--line)}
+    .about-card p.about-formation-title{font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; color:var(--muted); margin:0 0 14px; line-height:1.4; text-align:left}
+    .formation-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+    .formation-list li{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:11px 0; border-bottom:1px dashed var(--line); color:var(--ink)}
+    .formation-list li:last-child{border-bottom:0; padding-bottom:0}
+    .formation-course{font-weight:500; font-size:.98rem; line-height:1.4}
+    .formation-status{flex:0 0 auto; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:4px 11px; border-radius:999px; white-space:nowrap}
+    .formation-status.done{color:var(--accent); background:rgba(37,211,102,.12); border:1px solid rgba(37,211,102,.3)}
+    .formation-status.ongoing{color:var(--muted); background:rgba(127,127,127,.1); border:1px solid var(--line)}
 
     /* Experience / quote */
     .quote-grid{display:grid; grid-template-columns: .9fr 1.1fr; gap:40px; align-items:start}
@@ -830,6 +839,14 @@
             <p>Possuo experiência na administração e no acompanhamento de ambientes de TI, monitoramento de servidores, bancos de dados, redes e serviços, análise de alertas, identificação e tratamento de incidentes, além de atuação com ferramentas de monitoramento e observabilidade.</p>
             <p>Na área de desenvolvimento, trabalho com tecnologias como Python, Next.js, JavaScript, TypeScript e SQL, aplicando conceitos de Engenharia de Software na construção de aplicações e soluções digitais.</p>
             <p>Busco constante evolução profissional, aprofundando meus conhecimentos em Arquitetura de Software, Automação, Dados e Inteligência Artificial, com foco na criação de soluções tecnológicas eficientes, escaláveis e orientadas à resolução de problemas.</p>
+            <div class="about-formation">
+              <p class="about-formation-title">Formação</p>
+              <ul class="formation-list">
+                <li><span class="formation-course">Desenvolvimento Web — Tecnólogo</span><span class="formation-status done">Concluído</span></li>
+                <li><span class="formation-course">Pós-Graduação em IA Aplicada a Negócios</span><span class="formation-status ongoing">Em andamento</span></li>
+                <li><span class="formation-course">Pós-Graduação em Engenharia de Software</span><span class="formation-status ongoing">Em andamento</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
