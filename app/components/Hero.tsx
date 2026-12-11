@@ -18,14 +18,17 @@ const Hero = () => {
           Paulo <br />
           <span className="text-zinc-900">Henrique</span>
         </h1>
+        <p className="mt-4 text-sm sm:text-base md:text-lg font-medium tracking-wide text-zinc-700">
+          Desenvolvedor Web Full Stack | Foco em IA &amp; Segurança de Aplicações
+        </p>
+        <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-zinc-600">
+          Construindo aplicações web, automações e soluções com IA sobre uma base sólida de monitoramento, observabilidade e operação de sistemas.
+        </p>
       </AnimateOnScroll>
 
       <AnimateOnScroll animation="fade-up" delay={200} threshold={0.1}>
         <p className="text-zinc-800 text-base sm:text-lg max-w-md leading-relaxed text-left md:text-justify transition-colors">
-          Olá! Sou Paulo Henrique, profissional de Tecnologia da Informação com mais de 12 anos de experiência em Suporte Técnico, NOC e Monitoramento de Sistemas, além de atuação no desenvolvimento web.
-          <br />
-          <br />
-          Meu foco é unir conhecimento técnico, pensamento analítico e tecnologia para criar soluções digitais funcionais, automatizar processos e resolver problemas reais. Estou sempre em busca de novos conhecimentos e oportunidades para desenvolver projetos que conectem inovação, eficiência e resultados.
+          Sou Paulo Henrique, profissional de Tecnologia da Informação com experiência em Suporte Técnico, NOC e monitoramento de sistemas, além do desenvolvimento de soluções web. Uno conhecimento técnico, visão analítica e prática para criar produtos úteis, automatizar processos e entregar resultado.
         </p>
       </AnimateOnScroll>
 

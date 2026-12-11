@@ -14,7 +14,6 @@ interface Projeto {
 }
 
 const projetos: Projeto[] = [
-  
   {
     titulo: "Verificador de Links com Análise de Segurança",
     descricao: "Aplicação para análise de URLs e identificação de possíveis ameaças, como phishing e sites maliciosos. Desenvolvida com Python, FastAPI, Next.js, Tailwind CSS e Google Safe Browsing API.",
@@ -24,46 +23,20 @@ const projetos: Projeto[] = [
     tags: ["Python", "FastAPI", "Next.js", "Safe Browsing"],
   },
   {
-    titulo: "E-commerce VIZION Store",
-    descricao: "E-commerce de moda masculina desenvolvido com Next.js, React, TypeScript e Tailwind CSS, com catálogo, categorias, navegação responsiva, painel administrativo e dashboard para gerenciamento de clientes, pedidos, compras e estoque.",
-    imagemSrc: "/images/loja-vizion.png",
-    link: "https://vizion-leads.vercel.app/",
-    badge: "E-commerce",
-    tags: ["Next.js", "React", "TypeScript", "Dashboard"],
-  },
-
-    {
-   titulo: "Buffet sr e sra gourmet",
-    descricao: "Sr e Sra Gourmet | Buffet de alta gastronomia, especializado em eventos corporativos e sociais.",
-    imagemSrc: "/images/Gourmet.jpg",
-    link: "https://sresragourmet.vercel.app/",
-    badge: "Site institucional",
-    tags: ["Web", "Eventos", "Gastronomia"],
-  },
-    {
-   titulo: "CODE_PH - Assistencia Técnica e Suporte em Informática",
-    descricao: "CODE_PH | Assistência técnica e suporte em informática, com foco em soluções eficientes e confiáveis.",
+    titulo: "CODE_PH — Sites de Serviços com Assistente Virtual",
+    descricao: "Site de serviços com assistente virtual integrado para atendimento automatizado, apresentação de serviços e suporte ao cliente.",
     imagemSrc: "/images/Code_ph_assistencia.jpg",
     link: "https://asssistenciaph.vercel.app/",
-    badge: "CODE_PH",
-    tags: ["Assistência técnica", "Suporte", "Web"],
-  },
-
-   {
-    titulo: "PDV - sistema de ponto de venda",
-    descricao: "Sistema de ponto de venda desenvolvido com React e Node.js, com funcionalidades para gerenciamento de produtos, vendas e relatórios.",
-    imagemSrc: "/images/pdv.jpg", 
-    link: "https://pdv-vendas-balcao.vercel.app/",
-    badge: "Sistema de vendas",
-    tags: ["React", "Node.js", "PDV"],
+    badge: "Site de serviços",
+    tags: ["Next.js", "Assistente virtual", "Atendimento"],
   },
   {
-    titulo: "Catalogo de Produto +  finalização via whatsapp",
-    descricao: "Sistema de catálogo de produtos desenvolvido com React e Node.js, com funcionalidades para gerenciamento de produtos, vendas e finalização de pedidos via WhatsApp.",
-    imagemSrc: "/images/catalago.jpg", 
-    link: "https://catalago-whatsapp.vercel.app/",
-    badge: "Catálogo digital",
-    tags: ["React", "Node.js", "WhatsApp"],
+    titulo: "Cardápio Online — Hamburgueria",
+    descricao: "Cardápio online para hamburgueria com produtos organizados por categoria e uma experiência prática de navegação para o cliente.",
+    imagemSrc: "/images/cardapio-hamburgueria.jpg",
+    link: "https://cardapiooo-seven.vercel.app/",
+    badge: "Cardápio digital",
+    tags: ["Web", "Cardápio", "Responsivo"],
   },
 ];
 
