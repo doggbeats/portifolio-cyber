@@ -11,8 +11,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Paulo Henrique — Analista de Suporte &amp; NOC e Desenvolvimento Web</title>
-  <meta name="description" content="Portfólio de Paulo Henrique — Analista de Suporte &amp; NOC e Desenvolvimento Web." />
+  <title>Paulo Henrique — Desenvolvedor Web Full Stack | Foco em IA &amp; Segurança de Aplicações</title>
+  <meta name="description" content="Portfólio de Paulo Henrique — Desenvolvedor Web Full Stack com foco em IA &amp; Segurança de Aplicações." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@
     .brand{display:flex; align-items:center; gap:14px; font-weight:800; letter-spacing:-.02em; grid-column:2; grid-row:1; justify-self:end}
     .mark{
       display:inline-flex; align-items:center; gap:.02em;
-      font-size:1.55rem; font-weight:900; line-height:1; letter-spacing:-.12em;
+      font-size:clamp(1rem, 1.7vw, 1.3rem); font-weight:900; line-height:1; letter-spacing:-.04em;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       flex:0 0 auto;
     }
@@ -111,6 +111,20 @@
     .theme-toggle .icon-moon{display:none}
     html.light-theme .theme-toggle .icon-sun{display:none}
     html.light-theme .theme-toggle .icon-moon{display:block}
+    .lang-toggle{
+      display:inline-flex; align-items:center; justify-content:center; gap:1px;
+      height:44px; min-height:44px; padding:0 13px;
+      border:1px solid var(--line); border-radius:999px;
+      color:var(--muted); background:transparent;
+      font-size:.76rem; font-weight:700; letter-spacing:.08em;
+      transition:border-color .25s ease, color .25s ease, background .25s ease;
+    }
+    .lang-toggle:hover,.lang-toggle:focus-visible{
+      border-color:var(--accent); color:var(--accent); background:rgba(37,211,102,.12);
+    }
+    .lang-toggle:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+    .lang-toggle .lang-sep{color:var(--muted); opacity:.55}
+    .lang-toggle .is-active{color:var(--accent)}
     /* Bottom navigation (mobile) */
     .bottom-nav{display:none}
 
@@ -265,8 +279,16 @@
       background:#101010;
     }
     .marquee-track{
-      display:flex; align-items:center; gap:42px; width:max-content;
+      display:flex; align-items:center; gap:0; width:max-content;
       animation:marquee 32s linear infinite;
+    }
+    .marquee-set{display:flex; align-items:center; gap:42px; padding-right:42px; flex:0 0 auto}
+    .marquee-group{display:inline-flex; align-items:center; gap:42px; flex:0 0 auto}
+    .marquee-label{
+      display:inline-flex; align-items:center; height:30px; padding:0 13px; white-space:nowrap;
+      border:1px solid rgba(37,211,102,.35); border-radius:999px;
+      color:var(--accent); background:rgba(37,211,102,.08);
+      font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
     }
     .marquee:hover .marquee-track{animation-play-state:paused}
     .marquee-item{
@@ -317,6 +339,22 @@
       flex:1 1 0; min-width:0; border-radius:12px;
     }
     .project-media.project-gallery img:first-child{flex:4 1 0}
+    .project-media.project-placeholder{
+      display:grid; place-items:center;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(37,211,102,.18), transparent 55%),
+        linear-gradient(140deg, #17181a 0%, #101011 55%, #18181b 100%);
+    }
+    .project-media.project-placeholder span{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:clamp(2.2rem,5vw,3.2rem); font-weight:900; letter-spacing:-.08em;
+      color:var(--accent); text-shadow:0 0 24px rgba(37,211,102,.4);
+    }
+    html.light-theme .project-media.project-placeholder{
+      background:
+        radial-gradient(circle at 30% 25%, rgba(37,211,102,.22), transparent 55%),
+        linear-gradient(140deg, #EEE9E2 0%, #F6F3EF 55%, #E7E2DB 100%);
+    }
     .project-badge{
       position:absolute; top:16px; left:50%; transform:translateX(-50%); z-index:2;
       max-width:calc(100% - 32px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
@@ -345,6 +383,12 @@
     .project-meta{display:block}
     .project-name{font-size:1.2rem; line-height:1.25; font-weight:700; letter-spacing:-.03em; margin-bottom:8px}
     .project-desc{color:var(--muted); line-height:1.65; font-size:.9rem}
+    .project-status{
+      display:inline-block; margin-top:8px; padding:3px 9px; border-radius:999px;
+      border:1px solid rgba(37,211,102,.55); color:var(--accent);
+      font-size:.68rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+      background:rgba(37,211,102,.08); white-space:nowrap;
+    }
     .project-tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
     .project-tags span{
       border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.04);
@@ -516,7 +560,10 @@
 
       /* Marquee */
       .marquee{padding:18px 0}
-      .marquee-track,.marquee-item{gap:28px}
+      .marquee-item{gap:28px}
+      .marquee-set{gap:28px; padding-right:28px}
+      .marquee-group{gap:28px}
+      .marquee-label{height:27px; padding:0 11px; font-size:.62rem}
       .marquee-item{font-size:.95rem}
 
       /* Sections */
@@ -619,13 +666,36 @@
     html.light-theme .project-search-close:hover{background:rgba(22,24,29,.06)}
     html.light-theme .bottom-nav{background:var(--bg)}
     html.light-theme .bottom-nav a.active{background:rgba(37,211,102,.12)}
+
+    /* Neon cursor orb */
+    .cursor-orb{
+      position:fixed; top:0; left:0; z-index:9999;
+      width:16px; height:16px; border-radius:50%;
+      background:#fff;
+      box-shadow:
+        0 0 8px rgba(255,255,255,.95),
+        0 0 22px rgba(255,255,255,.6),
+        0 0 46px rgba(255,255,255,.35);
+      pointer-events:none; opacity:0;
+      mix-blend-mode:difference;
+      transform:translate3d(-100px,-100px,0) translate(-50%,-50%);
+      transition:opacity .25s ease;
+      will-change:transform, opacity;
+    }
+    .cursor-orb.is-active{opacity:1}
+    @media (hover:none), (pointer:coarse){
+      .cursor-orb{display:none}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .cursor-orb{display:none}
+    }
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#inicio" aria-label="Página inicial">
-        <span class="mark" aria-hidden="true"><span class="logo-bracket">&lt;</span><span class="logo-initials">PH</span><span class="logo-underscore">_</span><span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></span>
+        <span class="mark" aria-hidden="true"><span class="logo-bracket">&lt;</span><span class="logo-initials">DOGG_CODE</span><span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></span>
       </a>
       <nav class="nav-links" aria-label="Principal">
         <a href="#projetos">Projetos</a>
@@ -635,7 +705,9 @@
         <a class="nav-resume-link" href="/Desenvolvedor.pdf" target="_blank" rel="noopener noreferrer">Currículo<span class="nav-resume-arrow" aria-hidden="true">↑</span></a>
       </nav>
       <div class="nav-actions">
-        
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English" aria-pressed="false">
+          <span data-lang-label="pt" class="is-active">PT</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-label="en">EN</span>
+        </button>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar para tema claro" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A8.5 8.5 0 0 1 10.9 3.2 8.5 8.5 0 1 0 20.8 13.1Z"></path></svg>
@@ -674,7 +746,7 @@
           <div class="hero-copy">
             <h1 class="headline" aria-label="Paulo Henrique">
               <span class="line">Paulo</span>
-              <span class="line">Henrique<span class="dot">.</span></span>
+              <span class="line">Henrique</span>
             </h1>
             <h2 class="hero-role" aria-label="Desenvolvedor Web Full Stack | Foco em IA & Segurança de Aplicações">
               <span class="hero-role-text" id="hero-role-text" aria-hidden="true">Desenvolvedor Web Full Stack | Foco em IA &amp; Segurança de Aplicações</span><span class="typing-caret" aria-hidden="true"></span>
@@ -697,7 +769,7 @@
             </div>
             <div>
               <dt>Foco</dt>
-              <dd><a href="#servicos">Suporte & NOC</a> e <a href="#projetos">Desenvolvimento Web</a></dd>
+              <dd>Sistemas, IA e Segurança</dd>
             </div>
           </dl>
           <div class="intro" data-reveal style="--reveal-delay: 140ms">
@@ -712,30 +784,64 @@
       </div>
     </section>
 
-    <div class="marquee" id="tecnologias" data-reveal aria-label="Ferramentas e tecnologias">
+    <div class="marquee" id="tecnologias" data-reveal aria-label="Ferramentas e tecnologias por área">
       <div class="marquee-track">
-        <span class="marquee-item">Next.js</span>
-        <span class="marquee-item">Tailwind CSS</span>
-        <span class="marquee-item">PostgreSQL</span>
-        <span class="marquee-item">APIs</span>
-        <span class="marquee-item">IA Generativa</span>
-        <span class="marquee-item">Python</span>
-        <span class="marquee-item">FastAPI</span>
-        <span class="marquee-item">HTML5</span>
-        <span class="marquee-item">CSS3</span>
-        <span class="marquee-item">JavaScript</span>
-        <span class="marquee-item">TypeScript</span>
-        <span class="marquee-item">Next.js</span>
-        <span class="marquee-item">Tailwind CSS</span>
-        <span class="marquee-item">PostgreSQL</span>
-        <span class="marquee-item">APIs</span>
-        <span class="marquee-item">IA Generativa</span>
-        <span class="marquee-item">Python</span>
-        <span class="marquee-item">FastAPI</span>
-        <span class="marquee-item">HTML5</span>
-        <span class="marquee-item">CSS3</span>
-        <span class="marquee-item">JavaScript</span>
-        <span class="marquee-item">TypeScript</span>
+        <div class="marquee-set">
+          <div class="marquee-group">
+            <span class="marquee-label">Front-end</span>
+            <span class="marquee-item">HTML5</span>
+            <span class="marquee-item">CSS3</span>
+            <span class="marquee-item">JavaScript</span>
+            <span class="marquee-item">TypeScript</span>
+            <span class="marquee-item">Next.js</span>
+            <span class="marquee-item">Tailwind CSS</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">Back-end</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">FastAPI</span>
+            <span class="marquee-item">APIs</span>
+            <span class="marquee-item">PostgreSQL</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">IA &amp; Segurança</span>
+            <span class="marquee-item">IA Generativa</span>
+            <span class="marquee-item">Segurança de Aplicações</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">Ferramentas</span>
+            <span class="marquee-item">GitHub</span>
+            <span class="marquee-item">Vercel</span>
+          </div>
+        </div>
+        <div class="marquee-set" aria-hidden="true">
+          <div class="marquee-group">
+            <span class="marquee-label">Front-end</span>
+            <span class="marquee-item">HTML5</span>
+            <span class="marquee-item">CSS3</span>
+            <span class="marquee-item">JavaScript</span>
+            <span class="marquee-item">TypeScript</span>
+            <span class="marquee-item">Next.js</span>
+            <span class="marquee-item">Tailwind CSS</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">Back-end</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">FastAPI</span>
+            <span class="marquee-item">APIs</span>
+            <span class="marquee-item">PostgreSQL</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">IA &amp; Segurança</span>
+            <span class="marquee-item">IA Generativa</span>
+            <span class="marquee-item">Segurança de Aplicações</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-label">Ferramentas</span>
+            <span class="marquee-item">GitHub</span>
+            <span class="marquee-item">Vercel</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -764,6 +870,7 @@
             <button class="project-filter" type="button" data-filter="ecommerce" aria-pressed="false">E-commerce</button>
             <button class="project-filter" type="button" data-filter="institucional" aria-pressed="false">Institucional</button>
             <button class="project-filter" type="button" data-filter="sistemas" aria-pressed="false">Sistemas</button>
+            <button class="project-filter" type="button" data-filter="dados" aria-pressed="false">Dados</button>
           </div>
           <p class="project-results" id="project-results" aria-live="polite"></p>
         </div>
@@ -778,10 +885,10 @@
 
           <a class="project" id="projeto-codeph" data-reveal data-category="institucional" style="--reveal-delay: 70ms" href="https://asssistenciaph.vercel.app/" target="_blank" rel="noopener noreferrer">
             <div class="project-cover">
-              <div class="project-media"><img src="/images/Code_ph_assistencia.webp" alt="CODE_PH — Sites de Serviços com Assistente Virtual" loading="lazy" decoding="async"></div>
+              <div class="project-media"><img src="/images/Code_ph_assistencia.webp" alt="Code_PH - Site de Serviços com RAG &amp; IA" loading="lazy" decoding="async"></div>
               <span class="project-badge">Site de serviços</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
             </div>
-            <div class="project-meta"><h3 class="project-name">CODE_PH — Sites de Serviços com Assistente Virtual</h3><p class="project-desc">Site de serviços com assistente virtual integrado para atendimento automatizado, apresentação de serviços e suporte ao cliente.</p></div>
+            <div class="project-meta"><h3 class="project-name">Code_PH - Site de Serviços com RAG &amp; IA</h3><p class="project-desc">Site de serviços com a assistente virtual Lua, baseada em RAG e IA, oferecendo atendimento automatizado, apresentação de serviços e suporte ao cliente. <span class="project-status">Ainda está sendo implementado</span></p></div>
           </a>
 
           <a class="project" id="projeto-cardapio" data-reveal data-category="ecommerce" style="--reveal-delay: 140ms" href="https://cardapiooo-seven.vercel.app/" target="_blank" rel="noopener noreferrer">
@@ -793,6 +900,38 @@
               <span class="project-badge">Cardápio digital</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
             </div>
             <div class="project-meta"><h3 class="project-name">Cardápio Online — Hamburgueria</h3><p class="project-desc">Cardápio online para hamburgueria com produtos organizados por categoria e uma experiência prática de navegação para o cliente.</p></div>
+          </a>
+
+          <a class="project" id="projeto-vizion" data-reveal data-category="ecommerce" style="--reveal-delay: 0ms" href="https://vizion-leads.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="project-cover">
+              <div class="project-media"><img src="/images/loja-vizion.webp" alt="VIZION Store — E-commerce Streetwear" loading="lazy" decoding="async"></div>
+              <span class="project-badge">E-commerce</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-meta"><h3 class="project-name">VIZION Store — E-commerce Streetwear</h3><p class="project-desc">Loja virtual de moda masculina com catálogo, categorias e painel administrativo para gestão de clientes, pedidos, compras e estoque.</p></div>
+          </a>
+
+          <a class="project" id="projeto-sresrta" data-reveal data-category="institucional" style="--reveal-delay: 140ms" href="https://sresragourmet.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="project-cover">
+              <div class="project-media"><img src="/images/sresrta.webp" alt="Sr. e Srta. Gourmet — Buffet" loading="lazy" decoding="async"></div>
+              <span class="project-badge">Site institucional</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-meta"><h3 class="project-name">Sr. e Srta. Gourmet — Buffet</h3><p class="project-desc">Site para buffet em Brasília com apresentação de serviços, cardápio e um sistema inteligente de solicitação de orçamentos.</p></div>
+          </a>
+
+          <a class="project" id="projeto-well-fashion" data-reveal data-category="ecommerce" style="--reveal-delay: 0ms" href="https://catalagoeletrics.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="project-cover">
+              <div class="project-media"><img src="/images/catalago.webp" alt="Well Fashion — Catálogo de Tênis" loading="lazy" decoding="async"></div>
+              <span class="project-badge">Catálogo digital</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-meta"><h3 class="project-name">Well Fashion — Catálogo de Tênis</h3><p class="project-desc">Catálogo digital de tênis com vitrine de produtos, navegação por categorias e contato direto via WhatsApp para pedidos.</p></div>
+          </a>
+
+          <a class="project" id="projeto-pdv" data-reveal data-category="sistemas" style="--reveal-delay: 70ms" href="https://pdv-vendas-balcao.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="project-cover">
+              <div class="project-media"><img src="/images/pdv.webp" alt="PDV — Sistema de Vendas de Balcão" loading="lazy" decoding="async"></div>
+              <span class="project-badge">Sistema de vendas</span><span class="project-notch" aria-hidden="true"></span><span class="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-meta"><h3 class="project-name">PDV — Sistema de Vendas de Balcão</h3><p class="project-desc">Sistema de ponto de venda para operações de balcão, com gestão de produtos, vendas e acompanhamento comercial.</p></div>
           </a>
         </div>
       </div>
@@ -978,7 +1117,7 @@
       <div class="footer-grid" data-reveal>
         <div>
           <a class="brand" href="#inicio" aria-label="Página inicial" style="margin-bottom:16px; display:inline-flex;">
-            <span class="mark" aria-hidden="true"><span class="logo-bracket">&lt;</span><span class="logo-initials">PH</span><span class="logo-underscore">_</span><span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></span>
+            <span class="mark" aria-hidden="true"><span class="logo-bracket">&lt;</span><span class="logo-initials">DOGG_CODE</span><span class="logo-slash">/</span><span class="logo-bracket">&gt;</span></span>
           </a>
           <p>Profissional de TI com foco em suporte, monitoramento e desenvolvimento web.</p>
         </div>
@@ -1014,12 +1153,50 @@
     </div>
   </footer>
 
+  <div class="cursor-orb" aria-hidden="true"></div>
+
   <script>
+    const langToggle = document.querySelector('#lang-toggle');
+    let currentLang = 'pt';
+    try {
+      if (localStorage.getItem('portfolio-lang') === 'en') currentLang = 'en';
+    } catch {}
+
+    const heroRoleTexts = {
+      pt: 'Desenvolvedor Web Full Stack | Foco em IA & Segurança de Aplicações',
+      en: 'Full Stack Web Developer | Focused on AI & Application Security',
+    };
+
+    const uiText = () => currentLang === 'en' ? {
+      themeToDark: 'Switch to dark theme',
+      themeToLight: 'Switch to light theme',
+      openSearch: 'Open project search',
+      closeSearch: 'Close project search',
+      resultsOne: '1 project found.',
+      resultsMany: count => `${count} projects found.`,
+      searchPlaceholder: 'Search by project, technology, or area',
+      searchLabel: 'Search projects by name, technology, or area',
+      searchClose: 'Close search',
+      switchLang: 'Mudar para português',
+    } : {
+      themeToDark: 'Alternar para tema escuro',
+      themeToLight: 'Alternar para tema claro',
+      openSearch: 'Abrir busca de projetos',
+      closeSearch: 'Fechar busca de projetos',
+      resultsOne: '1 projeto encontrado.',
+      resultsMany: count => `${count} projetos encontrados.`,
+      searchPlaceholder: 'Busque por projeto, tecnologia ou área',
+      searchLabel: 'Buscar projetos por nome, tecnologia ou área',
+      searchClose: 'Fechar busca',
+      switchLang: 'Switch to English',
+    };
+
     const themeToggle = document.querySelector('#theme-toggle');
     const updateThemeToggle = () => {
       const isLight = document.documentElement.classList.contains('light-theme');
+      const labels = uiText();
       themeToggle?.setAttribute('aria-pressed', String(isLight));
-      themeToggle?.setAttribute('aria-label', isLight ? 'Alternar para tema escuro' : 'Alternar para tema claro');
+      themeToggle?.setAttribute('aria-label', isLight ? labels.themeToDark : labels.themeToLight);
     };
 
     themeToggle?.addEventListener('click', () => {
@@ -1033,28 +1210,37 @@
 
     const heroRole = document.querySelector('#hero-role-text');
     const heroRoleContainer = heroRole?.closest('.hero-role');
-    if (heroRole && heroRoleContainer) {
-      const roleText = heroRole.textContent || '';
+    let heroTypeTimer = null;
+
+    const typeHeroRole = () => {
+      if (!heroRole || !heroRoleContainer) return;
+      window.clearTimeout(heroTypeTimer);
+      const roleText = heroRoleTexts[currentLang];
       heroRole.textContent = '';
+      heroRoleContainer.classList.remove('is-complete');
       heroRoleContainer.classList.add('is-typing');
+
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         heroRole.textContent = roleText;
         heroRoleContainer.classList.add('is-complete');
-      } else {
-        const roleCharacters = Array.from(roleText);
-        let characterIndex = 0;
-        const typeNextCharacter = () => {
-          heroRole.textContent = roleCharacters.slice(0, characterIndex).join('');
-          if (characterIndex < roleCharacters.length) {
-            characterIndex += 1;
-            window.setTimeout(typeNextCharacter, 38);
-          } else {
-            heroRoleContainer.classList.add('is-complete');
-          }
-        };
-        window.setTimeout(typeNextCharacter, 250);
+        return;
       }
-    }
+
+      const roleCharacters = Array.from(roleText);
+      let characterIndex = 0;
+      const typeNextCharacter = () => {
+        heroRole.textContent = roleCharacters.slice(0, characterIndex).join('');
+        if (characterIndex < roleCharacters.length) {
+          characterIndex += 1;
+          heroTypeTimer = window.setTimeout(typeNextCharacter, 38);
+        } else {
+          heroRoleContainer.classList.add('is-complete');
+        }
+      };
+      heroTypeTimer = window.setTimeout(typeNextCharacter, 250);
+    };
+
+    typeHeroRole();
 
     const projectSearch = document.querySelector('#project-search');
     const projectSearchToggle = document.querySelector('#project-search-toggle');
@@ -1083,17 +1269,19 @@
       });
 
       if (projectResults) {
+        const labels = uiText();
         projectResults.textContent = visibleCount === 1
-          ? '1 projeto encontrado.'
-          : `${visibleCount} projetos encontrados.`;
+          ? labels.resultsOne
+          : labels.resultsMany(visibleCount);
       }
     };
 
     const setProjectSearchOpen = (isOpen) => {
       if (!projectSearchField || !projectSearchToggle) return;
+      const labels = uiText();
       projectSearchField.hidden = !isOpen;
       projectSearchToggle.setAttribute('aria-expanded', String(isOpen));
-      projectSearchToggle.setAttribute('aria-label', isOpen ? 'Fechar busca de projetos' : 'Abrir busca de projetos');
+      projectSearchToggle.setAttribute('aria-label', isOpen ? labels.closeSearch : labels.openSearch);
       if (isOpen) {
         requestAnimationFrame(() => projectSearch?.focus());
       } else {
@@ -1167,6 +1355,253 @@
       window.addEventListener('resize', updateActive);
       updateActive();
     }
+
+    const cursorOrb = document.querySelector('.cursor-orb');
+    const canUseCursorOrb = cursorOrb
+      && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (canUseCursorOrb) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let orbFrame = null;
+      let orbVisible = false;
+
+      const renderOrb = () => {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+        cursorOrb.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+
+        if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+          orbFrame = requestAnimationFrame(renderOrb);
+        } else {
+          orbFrame = null;
+        }
+      };
+
+      window.addEventListener('pointermove', event => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+
+        if (!orbVisible) {
+          orbVisible = true;
+          currentX = targetX;
+          currentY = targetY;
+          cursorOrb.classList.add('is-active');
+        }
+
+        if (orbFrame === null) orbFrame = requestAnimationFrame(renderOrb);
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        orbVisible = false;
+        cursorOrb.classList.remove('is-active');
+      });
+    }
+
+    const translations = {
+      "Projetos": "Projects",
+      "Sobre": "About",
+      "Experiência": "Experience",
+      "Contato": "Contact",
+      "Currículo": "Resume",
+      "Construindo aplicações web, automações e soluções com IA sobre uma base sólida de monitoramento, observabilidade e operação de sistemas.": "Building web applications, automations, and AI solutions on a solid foundation of monitoring, observability, and systems operations.",
+      "+12 anos em TI": "+12 years in IT",
+      "Base": "Base",
+      "Brasil": "Brazil",
+      "Foco": "Focus",
+      "Sistemas, IA e Segurança": "Systems, AI & Security",
+      "Sou Paulo Henrique, profissional de Tecnologia da Informação com experiência em Suporte Técnico, NOC e monitoramento de sistemas, além do desenvolvimento de soluções web. Uno conhecimento técnico, visão analítica e prática para criar produtos úteis, automatizar processos e entregar resultado.": "I'm Paulo Henrique, an Information Technology professional with experience in Technical Support, NOC, and systems monitoring, as well as developing web solutions. I combine technical knowledge, analytical vision, and hands-on practice to build useful products, automate processes, and deliver results.",
+      "Ver projetos": "View projects",
+      "IA & Segurança": "AI & Security",
+      "IA Generativa": "Generative AI",
+      "Segurança de Aplicações": "Application Security",
+      "Ferramentas": "Tools",
+      "Projetos selecionados": "Selected projects",
+      "Trabalho com": "Work with",
+      "propósito.": "purpose.",
+      "Alguns projetos que mostram minha atuação entre desenvolvimento web, automação e soluções práticas para o dia a dia.": "A few projects that showcase my work across web development, automation, and practical everyday solutions.",
+      "Todos": "All",
+      "Segurança": "Security",
+      "Institucional": "Institutional",
+      "Sistemas": "Systems",
+      "Segurança Web": "Web Security",
+      "Verificador de Links com Análise de Segurança": "Link Checker with Security Analysis",
+      "Aplicação para análise de URLs e identificação de possíveis ameaças, como phishing e sites maliciosos. Desenvolvida com Python, FastAPI, Next.js, Tailwind CSS e Google Safe Browsing API.": "Application for analyzing URLs and identifying potential threats such as phishing and malicious websites. Built with Python, FastAPI, Next.js, Tailwind CSS, and the Google Safe Browsing API.",
+      "Site de serviços": "Services website",
+      "Code_PH - Site de Serviços com RAG & IA": "Code_PH - Services Website with RAG & AI",
+      "Site de serviços com a assistente virtual Lua, baseada em RAG e IA, oferecendo atendimento automatizado, apresentação de serviços e suporte ao cliente.": "Services website with Lua, a virtual assistant powered by RAG and AI, offering automated customer service, service presentation, and customer support.",
+      "Ainda está sendo implementado": "Still in development",
+      "Cardápio digital": "Digital menu",
+      "Cardápio Online — Hamburgueria": "Online Menu — Burger Restaurant",
+      "Cardápio online para hamburgueria com produtos organizados por categoria e uma experiência prática de navegação para o cliente.": "Online menu for a burger restaurant with products organized by category and a practical browsing experience for customers.",
+      "Experiência técnica.": "Technical experience.",
+      "Visão prática.": "Practical vision.",
+      "Suporte Técnico & NOC": "Technical Support & NOC",
+      "Monitoramento de Sistemas": "Systems Monitoring",
+      "Desenvolvimento Web": "Web Development",
+      "Automação de Processos": "Process Automation",
+      "Análise e Melhoria de Operações": "Operations Analysis & Improvement",
+      "Sou profissional de Tecnologia da Informação e Desenvolvedor Full Stack, com formação em Desenvolvimento Web e experiência em Suporte Técnico, Monitoramento de Infraestrutura e Sistemas e Desenvolvimento de Aplicações Web.": "I'm an Information Technology professional and Full Stack Developer, with a degree in Web Development and experience in Technical Support, Infrastructure and Systems Monitoring, and Web Application Development.",
+      "Possuo experiência na administração e no acompanhamento de ambientes de TI, monitoramento de servidores, bancos de dados, redes e serviços, análise de alertas, identificação e tratamento de incidentes, além de atuação com ferramentas de monitoramento e observabilidade.": "I have experience administering and monitoring IT environments, servers, databases, networks, and services; analyzing alerts; identifying and handling incidents; and working with monitoring and observability tools.",
+      "Na área de desenvolvimento, trabalho com tecnologias como Python, Next.js, JavaScript, TypeScript e SQL, aplicando conceitos de Engenharia de Software na construção de aplicações e soluções digitais.": "In development, I work with technologies such as Python, Next.js, JavaScript, TypeScript, and SQL, applying software engineering concepts to build applications and digital solutions.",
+      "Busco constante evolução profissional, aprofundando meus conhecimentos em Arquitetura de Software, Automação, Dados e Inteligência Artificial, com foco na criação de soluções tecnológicas eficientes, escaláveis e orientadas à resolução de problemas.": "I'm committed to continuous professional growth, deepening my knowledge in Software Architecture, Automation, Data, and Artificial Intelligence, focused on creating efficient, scalable technology solutions oriented toward problem-solving.",
+      "Formação": "Education",
+      "Desenvolvimento Web — Tecnólogo": "Web Development — Technologist",
+      "Concluído": "Completed",
+      "Pós-Graduação em IA Aplicada a Negócios": "Postgraduate Degree in AI Applied to Business",
+      "Em andamento": "In progress",
+      "Pós-Graduação em CyberSecurity": "Postgraduate Degree in Cybersecurity",
+      "Anos de atuação em TI, suporte, monitoramento e melhoria contínua de operações.": "Years working in IT, support, monitoring, and continuous operations improvement.",
+      "Uma combinação rara: visão de infraestrutura e suporte junto com entrega de soluções digitais.": "A rare combination: infrastructure and support insight combined with delivering digital solutions.",
+      "“Da operação ao produto: tecnologia bem aplicada simplifica rotinas, reduz falhas e gera resultado.”": "“From operations to product: well-applied technology simplifies routines, reduces failures, and delivers results.”",
+      "— Suporte, NOC & Desenvolvimento Web": "— Support, NOC & Web Development",
+      "Trajetória profissional": "Professional journey",
+      "2025 – Atual": "2025 – Present",
+      "Desenvolvedor Full Stack": "Full Stack Developer",
+      "CODE_PH — Autônomo": "CODE_PH — Freelance",
+      "Desenvolvimento Full Stack de aplicações e sistemas web.": "Full stack development of web applications and systems.",
+      "Criação de sites institucionais, landing pages, portfólios e sistemas personalizados.": "Creation of corporate websites, landing pages, portfolios, and custom systems.",
+      "Desenvolvimento de soluções com Next.js, React, TypeScript, Python e PostgreSQL.": "Development of solutions with Next.js, React, TypeScript, Python, and PostgreSQL.",
+      "Modelagem e integração de bancos de dados e APIs.": "Database and API modeling and integration.",
+      "Desenvolvimento de sistemas de gestão, atendimento, agendamento e automação de processos.": "Development of management, customer service, scheduling, and process automation systems.",
+      "Pesquisa e aplicação de Inteligência Artificial em soluções tecnológicas.": "Research and application of Artificial Intelligence in technology solutions.",
+      "Análise de requisitos, planejamento de funcionalidades e evolução de projetos.": "Requirements analysis, feature planning, and project evolution.",
+      "Suporte técnico, manutenção e diagnóstico de equipamentos e sistemas.": "Technical support, maintenance, and diagnostics for equipment and systems.",
+      "Inteligência Artificial": "Artificial Intelligence",
+      "Automação": "Automation",
+      "Técnico em Monitoramento 1C": "Monitoring Technician 1C",
+      "Atuação no monitoramento proativo de ambientes de TI, incluindo sistemas, servidores, bancos de dados e infraestrutura, assegurando o acompanhamento da disponibilidade, desempenho e eventos em tempo real.": "Proactive monitoring of IT environments, including systems, servers, databases, and infrastructure, ensuring real-time tracking of availability, performance, and events.",
+      "Identificação, análise, tratamento e escalonamento de incidentes, com acompanhamento de SLAs, análise de alertas e suporte à continuidade dos serviços.": "Identification, analysis, handling, and escalation of incidents, with SLA tracking, alert analysis, and support for service continuity.",
+      "Operação de ferramentas de monitoramento e observabilidade, como Zabbix, Grafana, Dynatrace e Nagios, acompanhando indicadores de desempenho, logs e eventos de infraestrutura.": "Operation of monitoring and observability tools such as Zabbix, Grafana, Dynatrace, and Nagios, tracking performance indicators, logs, and infrastructure events.",
+      "Monitoramento de ambientes Windows, Active Directory, Azure, máquinas virtuais, bancos de dados e rotinas de backup.": "Monitoring of Windows environments, Active Directory, Azure, virtual machines, databases, and backup routines.",
+      "Acompanhamento da infraestrutura física do Datacenter por meio de CFTV, realizando controle visual de acessos, movimentações e condições operacionais do ambiente.": "Monitoring of the data center's physical infrastructure via CCTV, performing visual control of access, movements, and operational conditions.",
+      "Registro e acompanhamento de ocorrências, comunicação com equipes técnicas e apoio à manutenção da disponibilidade e estabilidade dos serviços de TI.": "Logging and tracking of occurrences, communication with technical teams, and support for maintaining the availability and stability of IT services.",
+      "Máquinas virtuais": "Virtual machines",
+      "CFTV": "CCTV",
+      "Chefe de TI": "IT Manager",
+      "SESDF — Hospital Regional de Brazlândia": "SESDF — Brazlândia Regional Hospital",
+      "Gestão e acompanhamento das atividades de Tecnologia da Informação, garantindo o funcionamento e a disponibilidade dos recursos tecnológicos da unidade hospitalar.": "Management and oversight of Information Technology activities, ensuring the operation and availability of the hospital unit's technology resources.",
+      "Coordenação das demandas de suporte técnico, manutenção de equipamentos, sistemas e infraestrutura de TI.": "Coordination of technical support demands, equipment maintenance, systems, and IT infrastructure.",
+      "Administração de usuários, acessos, permissões e recursos de rede, conforme as necessidades operacionais.": "Administration of users, access, permissions, and network resources according to operational needs.",
+      "Acompanhamento e resolução de incidentes técnicos, priorizando a continuidade dos serviços e a redução de impactos nas atividades hospitalares.": "Tracking and resolution of technical incidents, prioritizing service continuity and reducing impacts on hospital activities.",
+      "Suporte aos profissionais e setores do hospital, atuando na identificação de problemas e na implementação de soluções tecnológicas.": "Support for hospital professionals and departments, identifying problems and implementing technology solutions.",
+      "Acompanhamento de fornecedores, serviços técnicos e necessidades de melhoria da infraestrutura tecnológica.": "Monitoring of suppliers, technical services, and infrastructure improvement needs.",
+      "Suporte técnico": "Technical support",
+      "Redes": "Networks",
+      "Manutenção": "Maintenance",
+      "Assistente de TI": "IT Assistant",
+      "Prestação de suporte técnico aos usuários, realizando diagnóstico e resolução de incidentes relacionados a hardware, software, sistemas operacionais e conectividade de rede.": "Providing technical support to users, diagnosing and resolving incidents related to hardware, software, operating systems, and network connectivity.",
+      "Montagem, manutenção preventiva e corretiva, configuração e preparação de computadores e periféricos.": "Assembly, preventive and corrective maintenance, configuration, and setup of computers and peripherals.",
+      "Instalação, configuração e atualização de sistemas operacionais, aplicativos e ferramentas corporativas.": "Installation, configuration, and updating of operating systems, applications, and corporate tools.",
+      "Suporte à infraestrutura de TI, auxiliando na identificação e resolução de problemas de rede e nos recursos tecnológicos da instituição.": "Support for IT infrastructure, assisting in identifying and resolving network issues and the institution's technology resources.",
+      "Análise de necessidades técnicas e apoio aos processos de aquisição, implantação e configuração de softwares e soluções tecnológicas.": "Analysis of technical needs and support for software and technology solution procurement, deployment, and configuration processes.",
+      "Atendimento às solicitações dos usuários, acompanhamento de chamados e orientação quanto à utilização dos recursos de tecnologia.": "Handling user requests, tracking tickets, and providing guidance on the use of technology resources.",
+      "Suporte a usuários": "User support",
+      "Montagem": "Assembly",
+      "Tem um projeto ou oportunidade?": "Have a project or an opportunity?",
+      "Vamos": "Let's",
+      "conversar.": "talk.",
+      "Profissional de TI com foco em suporte, monitoramento e desenvolvimento web.": "IT professional focused on support, monitoring, and web development.",
+      "Navegação": "Navigation",
+      "Serviços": "Services",
+      "Dados": "Data",
+      "VIZION Store — E-commerce Streetwear": "VIZION Store — Streetwear E-commerce",
+      "Loja virtual de moda masculina com catálogo, categorias e painel administrativo para gestão de clientes, pedidos, compras e estoque.": "Men's fashion online store with a catalog, categories, and an admin panel for managing customers, orders, purchases, and inventory.",
+      "Site institucional": "Corporate website",
+      "Site para buffet em Brasília com apresentação de serviços, cardápio e um sistema inteligente de solicitação de orçamentos.": "Website for a buffet company in Brasília with services, menu, and a smart quote request system.",
+      "Catálogo digital": "Digital catalog",
+      "Well Fashion — Catálogo de Tênis": "Well Fashion — Sneaker Catalog",
+      "Catálogo digital de tênis com vitrine de produtos, navegação por categorias e contato direto via WhatsApp para pedidos.": "Digital sneaker catalog with a product showcase, category browsing, and direct WhatsApp contact for orders.",
+      "Sistema de vendas": "Sales system",
+      "PDV — Sistema de Vendas de Balcão": "POS — Counter Sales System",
+      "Sistema de ponto de venda para operações de balcão, com gestão de produtos, vendas e acompanhamento comercial.": "Point-of-sale system for counter operations, with product, sales, and business tracking management.",
+      "© 2026 Paulo Henrique. Todos os direitos reservados.": "© 2026 Paulo Henrique. All rights reserved.",
+      "Feito com foco em clareza e resultado.": "Built with a focus on clarity and results.",
+    };
+
+    const originalText = new WeakMap();
+
+    const translateTextNodes = () => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent) return NodeFilter.FILTER_REJECT;
+          if (parent.closest('script, style, #hero-role-text')) return NodeFilter.FILTER_REJECT;
+          return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        },
+      });
+      const nodes = [];
+      let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+
+      nodes.forEach(textNode => {
+        if (!originalText.has(textNode)) originalText.set(textNode, textNode.nodeValue);
+        const original = originalText.get(textNode);
+        const key = original.trim();
+        if (currentLang === 'en' && translations[key]) {
+          textNode.nodeValue = original.replace(key, translations[key]);
+        } else {
+          textNode.nodeValue = original;
+        }
+      });
+    };
+
+    const updateStaticText = () => {
+      const labels = uiText();
+      const isEn = currentLang === 'en';
+
+      document.documentElement.lang = isEn ? 'en' : 'pt-BR';
+      document.title = isEn
+        ? 'Paulo Henrique — Full Stack Web Developer | Focused on AI & Application Security'
+        : 'Paulo Henrique — Desenvolvedor Web Full Stack | Foco em IA & Segurança de Aplicações';
+      document.querySelector('meta[name="description"]')?.setAttribute('content', isEn
+        ? "Paulo Henrique's portfolio — Full Stack Web Developer focused on AI & Application Security."
+        : 'Portfólio de Paulo Henrique — Desenvolvedor Web Full Stack com foco em IA & Segurança de Aplicações.');
+
+      langToggle?.setAttribute('aria-label', labels.switchLang);
+      langToggle?.setAttribute('aria-pressed', String(isEn));
+      langToggle?.querySelector('[data-lang-label="pt"]')?.classList.toggle('is-active', !isEn);
+      langToggle?.querySelector('[data-lang-label="en"]')?.classList.toggle('is-active', isEn);
+
+      projectSearch?.setAttribute('placeholder', labels.searchPlaceholder);
+      projectSearch?.setAttribute('aria-label', labels.searchLabel);
+      projectSearchClose?.setAttribute('aria-label', labels.searchClose);
+
+      if (projectSearchToggle && projectSearchField) {
+        const isOpen = !projectSearchField.hidden;
+        projectSearchToggle.setAttribute('aria-label', isOpen ? labels.closeSearch : labels.openSearch);
+      }
+
+      document.querySelector('.nav-links')?.setAttribute('aria-label', isEn ? 'Main' : 'Principal');
+      document.querySelector('.bottom-nav')?.setAttribute('aria-label', isEn ? 'Bottom navigation' : 'Navegação inferior');
+      document.querySelector('.marquee')?.setAttribute('aria-label', isEn ? 'Tools and technologies by area' : 'Ferramentas e tecnologias por área');
+      document.querySelector('#servicos')?.setAttribute('aria-label', isEn ? 'Services' : 'Serviços');
+      document.querySelector('.project-filters')?.setAttribute('aria-label', isEn ? 'Filter projects by category' : 'Filtrar projetos por categoria');
+      document.querySelectorAll('a.brand').forEach(link => {
+        link.setAttribute('aria-label', isEn ? 'Home page' : 'Página inicial');
+      });
+    };
+
+    const applyLanguage = (lang, retype = true) => {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      translateTextNodes();
+      updateStaticText();
+      updateThemeToggle();
+      updateProjects();
+      if (retype) typeHeroRole();
+      try {
+        localStorage.setItem('portfolio-lang', currentLang);
+      } catch {}
+    };
+
+    langToggle?.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'pt' : 'en');
+    });
+
+    applyLanguage(currentLang, false);
   </script>
 </body>
 </html>

@@ -44,10 +44,8 @@ const Hero = () => {
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-zinc-500">Foco</p>
-            <p className="mt-1 text-sm sm:text-base font-semibold leading-snug">
-              <a href="#servicos" className="text-zinc-900 underline decoration-zinc-400 underline-offset-4 hover:decoration-zinc-900">Suporte &amp; NOC</a>
-              <span className="text-zinc-600"> e </span>
-              <a href="#projetos" className="text-zinc-900 underline decoration-zinc-400 underline-offset-4 hover:decoration-zinc-900">Desenvolvimento Web</a>
+            <p className="mt-1 text-sm sm:text-base font-semibold leading-snug text-zinc-900">
+              Sistemas, IA e Segurança
             </p>
           </div>
         </div>
